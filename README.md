@@ -25,6 +25,9 @@ See DOCS.md for details.
 Uses the shared webhook system of rsg-core, channel `pizza`. Set `set rsg_webhook_pizza "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: new riders (`Config.LogHire`), the end of every shift with pizzas and earnings (`Config.LogShift`) and, off by default, every finished load (`Config.LogRuns`).
 
+## Reputation (1.1.0)
+Every pizza gives 1 point, and a load delivered entirely hot 2 extra. This is honest work, so it raises the Citizen reputation when rsg-reputation is running. Change it with `Config.Reputation`.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

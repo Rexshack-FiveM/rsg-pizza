@@ -24,6 +24,13 @@ Config.Pay = {
 }
 Config.PayTo = 'cash'        -- 'cash' or 'bank'
 
+-- Reputation for honest work (needs rsg-reputation; its daily limits apply). false for none; 0 switches one part off.
+Config.Reputation = {
+    track = 'citizen',
+    delivery = 1,            -- every pizza, hot or cold
+    allHot = 2,              -- extra when the whole load was delivered hot
+}
+
 Config.HandoverCamera = true -- the game's own camera while the pizza is handed over; false keeps the normal view
 Config.CarryDistance = 40.0  -- on foot this close to a customer, the rider carries the pizza box
 Config.BikeDistance = 120.0  -- the bike must be this close to the customer

@@ -42,6 +42,16 @@ local function send(src, s)
     })
 end
 
+-- Honest work: reputation through rsg-reputation when it runs. In its own thread, so the job never waits for it.
+local function addReputation(src, points)
+    local track = Config.Reputation and Config.Reputation.track
+    if not track or (points or 0) <= 0 or GetResourceState('rsg-reputation') ~= 'started' then return end
+    CreateThread(function()
+        local ok, err = pcall(function() exports['rsg-reputation']:Add(src, track, points, 'job_pizza') end)
+        if not ok then print(('^1[rsg-pizza] reputation failed: %s^0'):format(err)) end
+    end)
+end
+
 ---------------------------------------------------------------- a load of pizzas
 local function pickStops(restaurant, last)
     local from, near, rest = Config.Restaurants[restaurant].door, {}, {}
@@ -188,7 +198,8 @@ Callback.register('deliver', function(src, n)
     local tip = hot and math.floor(Economy.Price('fare', math.random(P.tip.min, P.tip.max))) or 0
     local pay = math.floor(Economy.Price('fare', P.delivery))
     local last = s.left == 1
-    local bonus = last and hot and s.hotDone == #s.stops - 1 and P.bonus > 0 and math.floor(Economy.Price('fare', P.bonus)) or 0
+    local allHot = last and hot and s.hotDone == #s.stops - 1
+    local bonus = allHot and P.bonus > 0 and math.floor(Economy.Price('fare', P.bonus)) or 0
     stop.done = true -- before paying, so one pizza can never be paid twice
     s.left, s.lastPos, s.lastAt = s.left - 1, spot, now
     local sum = pay + tip + bonus
@@ -198,6 +209,8 @@ Callback.register('deliver', function(src, n)
     else
         notify(src, tip > 0 and 'paid_tip' or 'paid_cold', 'success', 'money', pay, tip)
         if bonus > 0 then notify(src, 'paid_bonus', 'success', 'money', bonus) end
+        local rep = Config.Reputation
+        if rep then addReputation(src, rep.delivery + (allHot and rep.allHot or 0)) end
     end
     if hot then s.hotDone = s.hotDone + 1 end
     s.tips, s.earned = s.tips + tip, s.earned + sum

@@ -6,7 +6,7 @@
 A pizza delivery job for players. The server picks the addresses, runs the clock, checks positions and pays. The client shows the route, the pizza box and the handover.
 
 ## Requirements
-rsg-core 2.11.4 or newer (job `pizza`, Discord channel `pizza`). Optional: rsg-target (without it a marker and the E key are used), rsg-fuel, rsg-economy, rsg-anticheat.
+rsg-core 2.11.4 or newer (job `pizza`, Discord channel `pizza`). Optional: rsg-target (without it a marker and the E key are used), rsg-fuel, rsg-economy, rsg-anticheat, rsg-reputation.
 
 ## A shift
 | Stage | What happens |
@@ -30,6 +30,12 @@ One of three game animations plays with a random customer from `Config.Customers
 - rsg-economy's fare multiplier is applied to all of it. Ledger reason: `job:pizza`.
 - With the default settings a load pays $125 to $160 when hot and $75 when cold. The wage per payday is set in rsg-economy `Config.Payroll.Wages.pizza`.
 
+## Reputation
+Needs rsg-reputation (optional: without it the job works the same and gives no reputation). The points go to its Citizen track and show in its history. Its daily limit of 250 points a track applies to all sources together.
+- Every pizza, hot or cold: `delivery` (1).
+- The whole load delivered hot: `allHot` (2) extra, so a hot load gives 7 points.
+Points are only given after the pay went through. Change them in `Config.Reputation`, or set it to `false` for none.
+
 ## Configuration
 `shared/config.lua`:
 | Option | Purpose |
@@ -39,6 +45,7 @@ One of three game animations plays with a random customer from `Config.Customers
 | `Bike` | Model, plate letters and fuel |
 | `Stops`, `Distance`, `HotSeconds` | Pizzas in a load, how far away they go and how long they stay hot |
 | `Pay`, `PayTo` | Pay (see above) and the account it goes to |
+| `Reputation` | Reputation points (see above) |
 | `HandoverCamera` | `false` keeps the normal view during the handover |
 | `CarryDistance`, `BikeDistance`, `ReturnRadius` | When the box is carried, how near the scooter must be, and where new pizzas are loaded |
 | `RunTimeout`, `IdleSeconds`, `StartCooldown` | Timers in seconds |
