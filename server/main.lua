@@ -204,7 +204,7 @@ Callback.register('deliver', function(src, n)
     s.left, s.lastPos, s.lastAt = s.left - 1, spot, now
     local sum = pay + tip + bonus
     if sum > 0 and not core:AddMoney(src, Config.PayTo, sum, 'job:pizza') then
-        sum, tip, bonus = 0, 0, 0
+        sum, tip = 0, 0
         notify(src, 'err_generic', 'error')
     else
         notify(src, tip > 0 and 'paid_tip' or 'paid_cold', 'success', 'money', pay, tip)

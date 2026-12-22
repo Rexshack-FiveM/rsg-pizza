@@ -76,5 +76,9 @@ Position, job, scooter and stage are checked on the server for every step. The c
 Uses the shared webhook system of rsg-core, channel `pizza`. Set `set rsg_webhook_pizza "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `hire`, `shift`, `run` (`Config.LogHire`, `LogShift`, `LogRuns`). Use `/webhooktest pizza` to check it.
 
+## 1.1.1: fixes
+
+- Unused code removed.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
