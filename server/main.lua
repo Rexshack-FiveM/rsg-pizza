@@ -44,6 +44,7 @@ end
 
 -- Honest work: reputation through rsg-reputation when it runs. In its own thread, so the job never waits for it.
 local function addReputation(src, points)
+    Employment.Work(src, Config.Job, points) -- counts for the weekly job report of rsg-jobcentre
     local track = Config.Reputation and Config.Reputation.track
     if not track or (points or 0) <= 0 or GetResourceState('rsg-reputation') ~= 'started' then return end
     CreateThread(function()
@@ -126,6 +127,7 @@ Callback.register('hire', function(src)
     if not Config.OpenHiring then return fail('err_closed') end
     if core:IsDead(src) or not atCounter(src) then return fail('err_counter') end
     if core:HasJob(src, Config.Job) then return fail('err_switch') end
+    if Employment.Apply(src, Config.Job) then return { ok = true } end -- rsg-jobcentre decides who gets the job
     if core:JobLimitReached(src, Config.Job) then return fail('err_limit') end
     if not core:SetJob(src, Config.Job, Config.Grade) then return fail('err_generic') end
     if Config.LogHire then core:Log('pizza', 'hire', { src = src, title = 'Hired as a pizza rider', level = 'info' }) end
@@ -210,7 +212,7 @@ Callback.register('deliver', function(src, n)
         notify(src, tip > 0 and 'paid_tip' or 'paid_cold', 'success', 'money', pay, tip)
         if bonus > 0 then notify(src, 'paid_bonus', 'success', 'money', bonus) end
         local rep = Config.Reputation
-        if rep then addReputation(src, rep.delivery + (allHot and rep.allHot or 0)) end
+        addReputation(src, rep and rep.delivery + (allHot and rep.allHot or 0) or 1)
     end
     if hot then s.hotDone = s.hotDone + 1 end
     s.tips, s.earned = s.tips + tip, s.earned + sum

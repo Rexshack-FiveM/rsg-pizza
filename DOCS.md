@@ -80,5 +80,8 @@ Events: `hire`, `shift`, `run` (`Config.LogHire`, `LogShift`, `LogRuns`). Use `/
 
 - Unused code removed.
 
+## 1.2.0: job centre
+With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

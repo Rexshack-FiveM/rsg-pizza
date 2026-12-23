@@ -28,6 +28,9 @@ Logged: new riders (`Config.LogHire`), the end of every shift with pizzas and ea
 ## Reputation (1.1.0)
 Every pizza gives 1 point, and a load delivered entirely hot 2 extra. This is honest work, so it raises the Citizen reputation when rsg-reputation is running. Change it with `Config.Reputation`.
 
+## 1.2.0: job centre
+With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
